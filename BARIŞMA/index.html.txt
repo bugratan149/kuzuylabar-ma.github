@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>💌 Sana Bir Şeyim Var</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.35);
+      padding: 25px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      cursor: pointer;
+      background: #ff5f7e;
+      color: white;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #ff3f68;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 1. EKRAN -->
+<div class="card" id="screen1">
+  <h2>Seni çok seviyorum kuzum ❤️</h2>
+  <p>Bunu bil istedim…</p>
+  <button onclick="goTo2()">Sonraki</button>
+</div>
+
+<!-- 2. EKRAN -->
+<div class="card" id="screen2" style="display:none;">
+  <img src="foto1.jpg" alt="Biz">
+  <h2>Barışalım mı? 🥺</h2>
+  <button onclick="goTo4()">Evet</button>
+  <button onclick="goTo3()">Hayır</button>
+</div>
+
+<!-- 3. EKRAN (EMİN MİSİN) -->
+<div class="card" id="screen3" style="display:none;">
+  <h2>Emin misin? 😔</h2>
+  <p>Bir daha düşün istedim…</p>
+  <button onclick="goTo4()">Evet</button>
+</div>
+
+<!-- 4. EKRAN (SON) -->
+<div class="card" id="screen4" style="display:none;">
+  <img src="foto2.jpg" alt="Biz">
+  <h2>İyi ki varsın ❤️</h2>
+  <p>Seni üzmek istemedim, kalbim hep sende.</p>
+  <audio controls autoplay>
+    <source src="muzik.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+  function hideAll() {
+    document.getElementById("screen1").style.display = "none";
+    document.getElementById("screen2").style.display = "none";
+    document.getElementById("screen3").style.display = "none";
+    document.getElementById("screen4").style.display = "none";
+  }
+
+  function goTo2() {
+    hideAll();
+    document.getElementById("screen2").style.display = "block";
+  }
+
+  function goTo3() {
+    hideAll();
+    document.getElementById("screen3").style.display = "block";
+  }
+
+  function goTo4() {
+    hideAll();
+    document.getElementById("screen4").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
